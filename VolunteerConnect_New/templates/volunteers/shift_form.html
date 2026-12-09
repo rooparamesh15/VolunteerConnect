@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="formwrap"><p class="eyebrow">ORGANIZER TOOL</p><h1>Create a volunteer shift</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">Publish shift</button></form></section>{% endblock %}

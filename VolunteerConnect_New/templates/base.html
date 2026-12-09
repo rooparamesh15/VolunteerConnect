@@ -1,0 +1,8 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}VolunteerConnect{% endblock %}</title><link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body><nav><a class="brand" href="{% url 'home' %}">VC <span>VolunteerConnect</span></a>
+<div class="navlinks">{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'shift_list' %}">Explore shifts</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Sign out</button></form>{% else %}<a href="{% url 'login' %}">Sign in</a><a class="navcta" href="{% url 'register' %}">Get started</a>{% endif %}</div></nav>
+<main>{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>VolunteerConnect · Make every volunteer hour count.</footer></body></html>
